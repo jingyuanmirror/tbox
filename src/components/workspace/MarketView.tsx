@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   Star, Users, Zap, Search, Check, X, Store, ArrowRight, TrendingUp, Clock, Package,
-  Globe, BarChart2, PenLine, FileText, Link2, Brain, Code2, Box, LayoutList, Briefcase,
+  Globe, BarChart2, PenLine, FileText, Link2, Brain, Code2, Box, LayoutList, Briefcase, Layers,
 } from 'lucide-react';
 import {
   mockAgents, mockSkills, ROLE_LABELS, CATEGORY_LABELS,
@@ -11,8 +11,9 @@ import {
   type MarketAgent, type MarketSkill, type AgentRole, type SkillCategory, type UserReview,
 } from '@/lib/marketMock';
 import TasksView from './TasksView';
+import ScenesView from './ScenesView';
 
-type MarketTab = 'agents' | 'skills' | 'tasks';
+type MarketTab = 'agents' | 'skills' | 'scenes' | 'tasks';
 type SortMode = 'hot' | 'new' | 'rating';
 
 // ─── Helpers ─────────────────────────────────────────────────
@@ -635,10 +636,10 @@ export default function MarketView({ initialTab }: { initialTab?: MarketTab }) {
           </span>
         </div>
         <h1 className="text-[34px] font-black text-[#1a1a1a] mb-2 tracking-tight leading-none">
-          {tab === 'agents' ? '雇一位 AI 助手' : tab === 'skills' ? '为你的 TBOX 装备技能' : '任务招募广场'}
+          {tab === 'agents' ? '雇一位 AI 助手' : tab === 'skills' ? '为你的 TBOX 装备技能' : tab === 'scenes' ? '探索场景库' : '任务招募广场'}
         </h1>
         <p className="text-[15px] text-[#999] mb-12">
-          {tab === 'agents' ? '发现各领域顶尖 AI Freelancer，立即雇佣' : tab === 'skills' ? '挑选 Skill 模块，一键挂载，解锁更强的 Agent' : '发布你的任务，让最合适的 Agent 来接单'}
+          {tab === 'agents' ? '发现各领域顶尖 AI Freelancer，立即雇佣' : tab === 'skills' ? '挑选 Skill 模块，一键挂载，解锁更强的 Agent' : tab === 'scenes' ? '浏览精选使用场景，快速上手 AI 工作流' : '发布你的任务，让最合适的 Agent 来接单'}
         </p>
 
         {/* Search bar */}
@@ -646,7 +647,7 @@ export default function MarketView({ initialTab }: { initialTab?: MarketTab }) {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#bbb]" />
           <input
             type="text"
-            placeholder={tab === 'agents' ? 'Find a freelancer...' : tab === 'skills' ? '搜索技能...' : '搜索任务、标签…'}
+            placeholder={tab === 'agents' ? 'Find a freelancer...' : tab === 'skills' ? '搜索技能...' : tab === 'scenes' ? '搜索场景、职业、关键词…' : '搜索任务、标签…'}
             value={search}
             onChange={e => setSearch(e.target.value)}
             className="w-full pl-12 pr-5 py-4 text-[15px] bg-white rounded-2xl border border-[#e8e8e8] outline-none focus:border-[#ccc] transition-colors placeholder:text-[#c8c8c8] shadow-[0_4px_24px_rgba(0,0,0,0.08)]"
@@ -668,6 +669,12 @@ export default function MarketView({ initialTab }: { initialTab?: MarketTab }) {
             <Package className="w-3.5 h-3.5" /> 装备铺
           </button>
           <button
+            onClick={() => { setTab('scenes'); setSearch(''); }}
+            className={`flex items-center gap-1.5 pb-3 text-[14px] font-semibold transition-all border-b-2 -mb-px ${tab === 'scenes' ? 'border-[#f4845f] text-[#1a1a1a]' : 'border-transparent text-[#999] hover:text-[#555]'}`}
+          >
+            <Layers className="w-3.5 h-3.5" /> 场景库
+          </button>
+          <button
             onClick={() => { setTab('tasks'); setSearch(''); }}
             className={`flex items-center gap-1.5 pb-3 text-[14px] font-semibold transition-all border-b-2 -mb-px ${tab === 'tasks' ? 'border-[#f4845f] text-[#1a1a1a]' : 'border-transparent text-[#999] hover:text-[#555]'}`}
           >
@@ -679,8 +686,11 @@ export default function MarketView({ initialTab }: { initialTab?: MarketTab }) {
       {/* ── Tasks View ── */}
       {tab === 'tasks' && <TasksView search={search} onSearchChange={setSearch} />}
 
+      {/* ── Scenes View ── */}
+      {tab === 'scenes' && <ScenesView search={search} />}
+
       {/* ── Filter + Sort Bar (agents / skills only) ── */}
-      {tab !== 'tasks' && <div className="flex items-center gap-3 mb-5 flex-wrap">
+      {tab !== 'tasks' && tab !== 'scenes' && <div className="flex items-center gap-3 mb-5 flex-wrap">
         <div className="flex gap-2 flex-1 overflow-x-auto pb-0.5 flex-nowrap">
           {tab === 'agents'
             ? agentRoles.map(role => (
@@ -727,7 +737,7 @@ export default function MarketView({ initialTab }: { initialTab?: MarketTab }) {
       </div>}
 
       {/* Result count + Card Grid (agents / skills only) */}
-      {tab !== 'tasks' && (
+      {tab !== 'tasks' && tab !== 'scenes' && (
         <>
           <div className="text-[12px] text-[#bbb] mb-5">
             {tab === 'agents' ? `${filteredAgents.length} 位 Agent` : `${filteredSkills.length} 项技能`}
