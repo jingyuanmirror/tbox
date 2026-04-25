@@ -9,7 +9,7 @@ import RightSidebar from '@/components/workspace/RightSidebar';
 export default function Home() {
   const [isLeftSidebarCollapsed, setIsLeftSidebarCollapsed] = useState(false);
   const [isRightSidebarVisible, setIsRightSidebarVisible] = useState(true);
-  const [activeView, setActiveView] = useState<'home'|'knowledge'|'scheduled'|'market'|'mytools'|'topicSpace'>('home');
+  const [activeView, setActiveView] = useState<'home'|'employees'|'knowledge'|'scheduled'|'market'|'mytools'|'topicSpace'>('home');
   const [marketInitialTab, setMarketInitialTab] = useState<'agents'|'skills'|'tasks'|undefined>(undefined);
   const [activeSpaceId, setActiveSpaceId] = useState<string | undefined>(undefined);
   const [appMode, setAppMode] = useState<'normal' | 'beginner' | 'openclaw' | 'student'>('normal');
@@ -51,7 +51,7 @@ export default function Home() {
             if (v === 'market' && tab) setMarketInitialTab(tab);
             else setMarketInitialTab(undefined);
             if (v === 'topicSpace' && spaceId) setActiveSpaceId(spaceId);
-            setActiveView(v as 'home'|'knowledge'|'scheduled'|'market'|'mytools'|'topicSpace');
+            setActiveView(v as 'home'|'employees'|'knowledge'|'scheduled'|'market'|'mytools'|'topicSpace');
           }}
         />
 

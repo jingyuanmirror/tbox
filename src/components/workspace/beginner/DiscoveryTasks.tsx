@@ -5,11 +5,11 @@ interface DiscoveryTask {
   label: string;
   emoji: string;
   desc: string;
-  view: 'home' | 'knowledge' | 'scheduled' | 'market';
+  view: 'home' | 'employees' | 'knowledge' | 'scheduled' | 'market';
 }
 
 interface Props {
-  onOpenView: (view: 'home' | 'knowledge' | 'scheduled' | 'market', tab?: 'agents' | 'skills' | 'tasks') => void;
+  onOpenView: (view: 'home' | 'employees' | 'knowledge' | 'scheduled' | 'market', tab?: 'agents' | 'skills' | 'tasks') => void;
   visitedIds?: string[];
   onVisit?: (id: string) => void;
 }

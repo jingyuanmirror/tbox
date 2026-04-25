@@ -11,7 +11,7 @@ interface ChatHistoryItem {
 interface LeftSidebarProps {
   isCollapsed: boolean;
   onToggleCollapse: () => void;
-  onOpenView?: (view: 'home'|'knowledge'|'scheduled'|'market'|'mytools'|'topicSpace', tab?: 'agents'|'skills'|'tasks', spaceId?: string) => void;
+  onOpenView?: (view: 'home'|'employees'|'knowledge'|'scheduled'|'market'|'mytools'|'topicSpace', tab?: 'agents'|'skills'|'tasks', spaceId?: string) => void;
   chatHistory?: ChatHistoryItem[];
   onOpenChat?: (message: string) => void;
   appMode?: 'normal' | 'beginner' | 'openclaw' | 'student';
@@ -74,6 +74,12 @@ export default function LeftSidebar({ isCollapsed, onToggleCollapse, onOpenView,
             <span className="absolute left-[15px] top-1/2 -translate-y-1/2 h-[70%] w-[3px] bg-[#1d1d1f] rounded-sm" />
             首页
           </div>
+          <div className="flex justify-between items-center mb-2 px-[15px] whitespace-nowrap mt-4">
+            <div className="text-[12.5px] tracking-[0.5px] text-[#8e8e93] font-semibold cursor-default">我的员工</div>
+            <div className="text-sm text-[#a1a1a6] cursor-pointer w-5 h-5 flex items-center justify-center rounded transition-all hover:bg-[rgba(0,0,0,0.1)] hover:text-black" title="创建员工">＋</div>
+          </div>
+          <div className="nav-item" onClick={() => onOpenView && onOpenView('employees')}>小T</div>
+          <div className="nav-item" onClick={() => onOpenView && onOpenView('employees')}>+ 创建员工</div>
         </div>
 
         {/* 空间 */}

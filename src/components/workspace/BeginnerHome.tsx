@@ -84,7 +84,7 @@ function buildGreeting(
 
 interface BeginnerHomeProps {
   onOpenChat: (message: string) => void;
-  onOpenView?: (view: 'home' | 'knowledge' | 'scheduled' | 'market', tab?: 'agents' | 'skills' | 'tasks') => void;
+  onOpenView?: (view: 'home' | 'employees' | 'knowledge' | 'scheduled' | 'market', tab?: 'agents' | 'skills' | 'tasks') => void;
   appMode?: 'normal' | 'beginner' | 'openclaw' | 'student';
 }
 

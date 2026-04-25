@@ -13,6 +13,7 @@ const ScheduledTasksClient = dynamic(() => import('./ScheduledTasks'), { ssr: fa
 const KnowledgeView = dynamic(() => import('./KnowledgeView'), { ssr: false });
 const MarketView = dynamic(() => import('./MarketView'), { ssr: false });
 const MyToolsView = dynamic(() => import('./MyToolsView'), { ssr: false });
+const AgentWorkspace = dynamic(() => import('./AgentWorkspace'), { ssr: false });
 
 type ConfirmItemStatus = 'pending' | 'confirmed' | 'replied';
 
@@ -30,7 +31,7 @@ const initialItems: ConfirmItem[] = [
 
 interface CenterMainProps {
   isLeftSidebarCollapsed: boolean;
-  activeView?: 'home' | 'knowledge' | 'scheduled' | 'market' | 'mytools' | 'topicSpace';
+  activeView?: 'home' | 'employees' | 'knowledge' | 'scheduled' | 'market' | 'mytools' | 'topicSpace';
   activeSpaceId?: string;
   marketInitialTab?: 'agents' | 'skills' | 'tasks';
   onCloseScheduledTasks?: () => void;
@@ -39,7 +40,7 @@ interface CenterMainProps {
   onOpenChat?: (message: string) => void;
   onCloseChat?: () => void;
   onOpenMarket?: (tab: 'agents' | 'skills') => void;
-  onNavigateTo?: (view: 'home' | 'knowledge' | 'scheduled' | 'market' | 'mytools' | 'topicSpace', tab?: 'agents' | 'skills' | 'tasks') => void;
+  onNavigateTo?: (view: 'home' | 'employees' | 'knowledge' | 'scheduled' | 'market' | 'mytools' | 'topicSpace', tab?: 'agents' | 'skills' | 'tasks') => void;
   appMode?: 'normal' | 'beginner' | 'openclaw' | 'student';
 }
 
@@ -178,9 +179,16 @@ export default function CenterMain({ isLeftSidebarCollapsed, activeView = 'home'
         </div>
       )}
 
+      {/* Agent Workspace view: full width */}
+      {activeView === 'employees' && (
+        <div className="w-full h-full relative z-[2]">
+          <AgentWorkspace />
+        </div>
+      )}
+
       {/* Main content area: render based on activeView */}
       <div className="w-full max-w-[950px] flex flex-col items-start relative z-[2]">
-        {activeView === 'knowledge' || activeView === 'market' || activeView === 'mytools' ? null : activeView === 'scheduled' ? (
+        {activeView === 'knowledge' || activeView === 'market' || activeView === 'mytools' || activeView === 'employees' ? null : activeView === 'scheduled' ? (
           <div className="w-full">
             <React.Suspense fallback={<div className="py-10 text-center text-gray-500">加载中…</div>}>
               <ScheduledTasksClient />
